@@ -1,5 +1,5 @@
 <template>
-  
+
   <nav class="navbar navbar-expand-lg bg-light">
     <div class="container-fluid">
       <router-link class="navbar-brand" to="/">Inventory</router-link>
@@ -23,14 +23,22 @@
           </li>
         </ul>
         <form class="d-flex" role="search">
-          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" to="/search">
+          <router-link to="/search" class="col">
+            <button class="btn btn-primary">Search</button>
+          </router-link>
         </form>
       </div>
     </div>
   </nav>
-  <div class="container"><router-view /></div>
+  <div class="container text-start">
+    <router-view />
+  </div>
 </template>
+
+<script>
+
+</script>
 
 <style>
 #app {

@@ -10,9 +10,9 @@
                         <li class="breadcrumb-item active" aria-current="page">Gifts</li>
                     </ol>
                 </div>
-                <div class="col-1">
-                    <button class="btn btn-primary">Add</button>
-                </div>
+                <router-link to="/addgift" class="col-1">
+                    <button class="btn btn-primary" >Add</button>
+                </router-link>
             </div>
         </nav>
 
@@ -26,24 +26,24 @@
 
 
     <div class="card-group">
-        <div class="card" v-for="item in gifts.slice(0, 3)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in gifts.slice(0, 3)" :key="item._id" :to="`/gift/detail/${item._id}`">
+            <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
     <div class="card-group">
-        <div class="card" v-for="item in gifts.slice(3, 6)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in gifts.slice(3, 6)" :key="item._id" :to="`/gift/detail/${item._id}`">
+            <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
 
     <nav aria-label="">

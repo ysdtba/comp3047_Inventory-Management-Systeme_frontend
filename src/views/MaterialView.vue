@@ -10,9 +10,9 @@
                         <li class="breadcrumb-item active" aria-current="page">Materials</li>
                     </ol>
                 </div>
-                <div class="col-1">
-                    <button class="btn btn-primary">Add</button>
-                </div>
+                <router-link to="/addmaterial" class="col-1">
+                    <button class="btn btn-primary" >Add</button>
+                </router-link>
             </div>
         </nav>
 
@@ -26,24 +26,24 @@
 
 
     <div class="card-group">
-        <div class="card" v-for="item in materials.slice(0, 3)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in materials.slice(0, 3)" :key="item._id" :to="`/material/detail/${item._id}`">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjvDc4D_sreMrDoarn54buXW25JchN9Z6tDg&usqp=CAU" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.Title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
     <div class="card-group">
-        <div class="card" v-for="item in materials.slice(3, 6)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in materials.slice(3, 6)" :key="item._id" :to="`/material/detail/${item._id}`">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjvDc4D_sreMrDoarn54buXW25JchN9Z6tDg&usqp=CAU" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.Title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
 
     <nav aria-label="">

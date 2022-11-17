@@ -6,13 +6,13 @@
             <div class="row">
                 <div class="col-11">
                     <ol class="breadcrumb">
-                        <router-link class="breadcrumb-item" to="/"><a href="#">Home</a></router-link>
+                        <router-link class="breadcrumb-item" to="/">Home</router-link>
                         <li class="breadcrumb-item active" aria-current="page">Books</li>
                     </ol>
                 </div>
-                <div class="col-1">
-                    <button class="btn btn-primary">Add</button>
-                </div>
+                <router-link to="/addbook" class="col-1">
+                    <button class="btn btn-primary" >Add</button>
+                </router-link>
             </div>
         </nav>
 
@@ -26,24 +26,24 @@
 
 
     <div class="card-group">
-        <div class="card" v-for="item in books.slice(0, 3)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in books.slice(0, 3)" :key="item._id" :to="`/book/detail/${item._id}`">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
     <div class="card-group">
-        <div class="card" v-for="item in books.slice(3, 6)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in books.slice(3, 6)" :key="item._id" :to="`/book/detail/${item._id}`">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
 
     <nav aria-label="">

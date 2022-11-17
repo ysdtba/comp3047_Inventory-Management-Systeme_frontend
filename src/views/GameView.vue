@@ -10,9 +10,9 @@
                         <li class="breadcrumb-item active" aria-current="page">Games</li>
                     </ol>
                 </div>
-                <div class="col-1">
-                    <button class="btn btn-primary">Add</button>
-                </div>
+                <router-link to="/addgame" class="col-1">
+                    <button class="btn btn-primary" >Add</button>
+                </router-link>
             </div>
         </nav>
 
@@ -26,24 +26,24 @@
 
 
     <div class="card-group">
-        <div class="card" v-for="item in games.slice(0, 3)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in games.slice(0, 3)" :key="item._id" :to="`/game/detail/${item._id}`">
+            <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
     <div class="card-group">
-        <div class="card" v-for="item in games.slice(3, 6)" :key="item._id">
-            <img src="#" class="card-img-top" alt="">
+        <router-link class="card" v-for="item in games.slice(3, 6)" :key="item._id" :to="`/game/detail/${item._id}`">
+            <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
                 <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
             </div>
-        </div>
+        </router-link>
     </div>
 
     <nav aria-label="">
