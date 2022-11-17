@@ -26,7 +26,7 @@
 
 
     <div class="card-group">
-        <div class="card" v-for="item in bookings.slice(0, 3)" :key="item._id">
+        <div class="card" v-for="item in books.slice(0, 3)" :key="item._id">
             <img src="#" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
@@ -36,7 +36,7 @@
         </div>
     </div>
     <div class="card-group">
-        <div class="card" v-for="item in bookings.slice(3, 6)" :key="item._id">
+        <div class="card" v-for="item in books.slice(3, 6)" :key="item._id">
             <img src="#" class="card-img-top" alt="">
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
@@ -74,9 +74,7 @@ export default {
     components: {
         // HelloWorld
     }, setup() {
-        // const options = ref({});
-        // const series = ref([44, 55, 41, 17, 15]);
-        const bookings = ref([]);
+        const books = ref([]);
         const lastPage = ref(0);
         const perPage = ref(2);
         const currPage = ref(0);
@@ -94,12 +92,12 @@ export default {
 
             currPage.value = page
 
-            var response = await fetch("/api/items?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/books?perPage=" + perPage.value + "&page=" + page);
 
             if (response.ok) {
                 var data = await response.json();
 
-                bookings.value = data.items;
+                books.value = data.books;
                 lastPage.value = data.pages
 
             } else {
@@ -110,7 +108,7 @@ export default {
             fetchPage(1);
         });
         return {
-            bookings, fetchPage, pages, currPage
+            books, fetchPage, pages, currPage
         }
     }
 

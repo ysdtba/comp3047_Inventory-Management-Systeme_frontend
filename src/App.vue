@@ -13,13 +13,13 @@
             <router-link class="nav-link active" aria-current="page" to="/book">Books</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link active" aria-current="page" to="#">Games</router-link>
+            <router-link class="nav-link active" aria-current="page" to="/game">Games</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link active" aria-current="page" to="#">Gifts</router-link>
+            <router-link class="nav-link active" aria-current="page" to="/gift">Gifts</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link active" aria-current="page" to="#">Materials</router-link>
+            <router-link class="nav-link active" aria-current="page" to="/material">Materials</router-link>
           </li>
         </ul>
         <form class="d-flex" role="search">
