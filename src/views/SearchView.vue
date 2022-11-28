@@ -19,10 +19,6 @@
 
 
 
-
-
-
-
     <div class="card-group">
         <router-link class="card" v-for="item in searchs.slice(0, 3)" :key="item._id" :to="`/book/detail/${item._id}`">
             <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80"
@@ -94,7 +90,7 @@ export default {
 
             currPage.value = page
 
-            var response = await fetch("/api/search/:title?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/search?perPage=" + perPage.value + "&page=" + page + "&title=" + route.query.search);
 
             if (response.ok) {
                 var data = await response.json();
@@ -108,18 +104,18 @@ export default {
         };
         onMounted(function () {
             fetchPage(1);
-        },
-            async () => {
-                if (route.params.id) {
-                    var response = await fetch("/api/searchs/" + route.params.title);
+        });
+            // async () => {
+            //     if (route.params.id) {
+            //         var response = await fetch("/api/searchs/" + route.params.title);
 
-                    if (response.ok) {
-                        searchs.value = await response.json();
-                    } else {
-                        alert(response.statusText);
-                    }
-                }
-            });
+            //         if (response.ok) {
+            //             searchs.value = await response.json();
+            //         } else {
+            //             alert(response.statusText);
+            //         }
+            //     }
+            // });
         return {
             searchs, fetchPage, pages, currPage
         }
