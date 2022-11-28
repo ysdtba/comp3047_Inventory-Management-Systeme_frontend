@@ -1,6 +1,6 @@
 <template>
 
-  <nav class="navbar navbar-expand-lg bg-light">
+  <nav class="navbar navbar-expand-lg bg-light mb-5">
     <div class="container-fluid">
       <router-link class="navbar-brand" to="/">Inventory</router-link>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
@@ -9,25 +9,36 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
+          <li v-if="login" class="nav-item">
             <router-link class="nav-link active" aria-current="page" to="/book">Books</router-link>
           </li>
-          <li class="nav-item">
+          <li v-if="login" class="nav-item">
             <router-link class="nav-link active" aria-current="page" to="/game">Games</router-link>
           </li>
-          <li class="nav-item">
+          <li v-if="login" class="nav-item">
             <router-link class="nav-link active" aria-current="page" to="/gift">Gifts</router-link>
           </li>
-          <li class="nav-item">
+          <li v-if="login" class="nav-item">
             <router-link class="nav-link active" aria-current="page" to="/material">Materials</router-link>
           </li>
         </ul>
-        <form class="d-flex" role="search">
-          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" to="/search">
-          <router-link to="/search" class="col">
+        <form v-if="login" class="d-flex" role="search" action="/search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="search">
+          <div class="col">
             <button class="btn btn-primary">Search</button>
-          </router-link>
+          </div>
         </form>
+        <router-link  class="d-flex" role="search" to="/login" action="login">
+          <div class="col">
+            <button class="btn btn-primary">Sign in</button>
+          </div>
+        </router-link>
+        <router-link v-if="login" class="d-flex" role="search" to="/login" action="login">
+          <div class="col">
+            <button class="btn btn-primary">Sign out</button>
+          </div>
+        </router-link>
+
       </div>
     </div>
   </nav>
@@ -37,6 +48,25 @@
 </template>
 
 <script>
+import { onMounted, ref } from "vue";
+
+export default {
+  name: 'MaterialView',
+  components: {
+
+  }, setup() {
+
+    const login = ref(false)
+
+    onMounted(() => {
+
+    })
+
+    return {
+      login
+    }
+  }
+}
 
 </script>
 
