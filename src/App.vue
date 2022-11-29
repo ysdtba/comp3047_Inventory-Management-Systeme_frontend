@@ -28,14 +28,14 @@
             <button class="btn btn-primary">Search</button>
           </div>
         </form>
-        <router-link  class="d-flex" role="search" to="/login" action="login">
+        <router-link v-if="!login" class="d-flex" role="search" to="/login" action="login">
           <div class="col">
-            <button class="btn btn-primary">Sign in</button>
+            <button class="btn btn-primary me-2">Sign in</button>
           </div>
         </router-link>
         <router-link v-if="login" class="d-flex" role="search" to="/login" action="login">
           <div class="col">
-            <button class="btn btn-primary">Sign out</button>
+            <button class="btn btn-outline-secondary">Sign out</button>
           </div>
         </router-link>
 

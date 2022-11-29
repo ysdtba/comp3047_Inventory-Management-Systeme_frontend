@@ -17,7 +17,7 @@
 
     <!-- <router-link class="d-flex" role="search" to="/login"> -->
         <div class="col">
-            <button type="submit" class="btn btn-primary" @click="">Log in</button>
+            <button type="submit" class="btn btn-primary" @click="login">Log in</button>
         </div>
     <!-- </router-link> -->
 </template>
