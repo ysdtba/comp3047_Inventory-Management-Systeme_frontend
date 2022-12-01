@@ -10,7 +10,7 @@
                         <li class="breadcrumb-item active" aria-current="page">Users</li>
                     </ol>
                 </div>
-                <router-link to="/addbook" class="col-1">
+                <router-link to="/adduser" class="col-1">
                     <button class="btn btn-primary" >Add</button>
                 </router-link>
             </div>
@@ -28,22 +28,22 @@
 
 
     <div class="card-group">
-        <router-link class="card" v-for="item in books.slice(0, 3)" :key="item._id" :to="`/book/detail/${item._id}`">
+        <div class="card" v-for="item in users.slice(0, 4)" :key='item._id'>
             <div class="card-body">
-                <h5 class="card-title">{{ item.title }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text">{{ item.email }}</p>
+                <RouterLink class="stretched-link" :key="item._id" :to="`/user/update/${item._id}`">Updates</RouterLink>
             </div>
-        </router-link>
+        </div>
     </div>
     <div class="card-group">
-        <router-link class="card" v-for="item in books.slice(3, 6)" :key="item._id" :to="`/book/detail/${item._id}`">
+        <div class="card" v-for="item in users.slice(4, 8)" :key='item._id'>
             <div class="card-body">
-                <h5 class="card-title">{{ item.title }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text">{{ item.email }}</p>
+                <RouterLink class="stretched-link" :key="item._id" :to="`/user/update/${item._id}`">Updates</RouterLink>
             </div>
-        </router-link>
+        </div>
     </div>
 
     <nav aria-label="">
@@ -70,11 +70,11 @@
 import { ref, computed, onMounted } from "vue";
 
 export default {
-    name: 'BookView',
+    name: 'UserView',
     components: {
         // HelloWorld
     }, setup() {
-        const books = ref([]);
+        const users = ref([]);
         const lastPage = ref(0);
         const perPage = ref(2);
         const currPage = ref(0);
@@ -92,12 +92,12 @@ export default {
 
             currPage.value = page
 
-            var response = await fetch("/api/books?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/users?perPage=" + perPage.value + "&page=" + page);
 
             if (response.ok) {
                 var data = await response.json();
 
-                books.value = data.books;
+                users.value = data.users;
                 lastPage.value = data.pages
 
             } else {
@@ -108,7 +108,7 @@ export default {
             fetchPage(1);
         });
         return {
-            books, fetchPage, pages, currPage
+            users, fetchPage, pages, currPage
         }
     }
 

@@ -22,7 +22,7 @@
             <router-link class="nav-link active" aria-current="page" to="/material">Materials</router-link>
           </li>
           <li v-if="token && user.type == 'admin'" class="nav-item">
-            <router-link class="nav-link active" aria-current="page" to="/material">Users</router-link>
+            <router-link class="nav-link active" aria-current="page" to="/user">Users</router-link>
           </li>
         </ul>
         <form v-if="token" class="d-flex" role="search" action="/search">
