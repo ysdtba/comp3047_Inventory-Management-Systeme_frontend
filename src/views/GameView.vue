@@ -11,7 +11,7 @@
                     </ol>
                 </div>
                 <router-link to="/addgame" class="col-1">
-                    <button class="btn btn-primary" >Add</button>
+                    <button class="btn btn-primary">Add</button>
                 </router-link>
             </div>
         </nav>
@@ -26,24 +26,48 @@
 
 
     <div class="card-group">
-        <router-link class="card" v-for="item in games.slice(0, 3)" :key="item._id" :to="`/game/detail/${item._id}`">
-            <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000" class="card-img-top" alt="">
+        <div class="card" v-for="item in games.slice(0, 3)" :key="item._id">
+            <router-link :to="`/game/detail/${item._id}`">
+                <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000"
+                    class="card-img-top" alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <div class="row">
+                    <p class="card-text"  v-if="item.user.length > 0"><small class="text-muted" ></small> Borrowed by  {{ item.user[0].name }}</p>
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" v-if="item.borrow == user._id"
+                            @click="returngame(item._id)">Return</button>
+                    </div>
+                </div>
             </div>
-        </router-link>
+        </div>
     </div>
     <div class="card-group">
-        <router-link class="card" v-for="item in games.slice(3, 6)" :key="item._id" :to="`/game/detail/${item._id}`">
-            <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000" class="card-img-top" alt="">
+        <div class="card" v-for="item in games.slice(3, 6)" :key="item._id">
+            <router-link :to="`/game/detail/${item._id}`">
+                <img src="https://img.freepik.com/free-vector/joystick-game-sport-technology_138676-2045.jpg?w=2000"
+                    class="card-img-top" alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <div class="row">
+                    <p class="card-text"  v-if="item.user.length > 0"><small class="text-muted" ></small> Borrowed by  {{ item.user[0].name }}</p>
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" v-if="item.borrow == user._id"
+                            @click="returngame(item._id)">Return</button>
+                    </div>
+                </div>
             </div>
-        </router-link>
+        </div>
     </div>
 
     <nav aria-label="">
@@ -68,6 +92,7 @@
 // @ is an alias to /src
 // import HelloWorld from '@/components/HelloWorld.vue'
 import { ref, computed, onMounted } from "vue";
+import jwt_decode from "jwt-decode";
 
 export default {
     name: 'GameView',
@@ -78,6 +103,8 @@ export default {
         const lastPage = ref(0);
         const perPage = ref(2);
         const currPage = ref(0);
+        const token = ref("");
+        const user = ref({});
 
         const pages = computed(() => {
             var pages = [];
@@ -87,12 +114,32 @@ export default {
             }
 
             return pages;
-        })
+        });
+
+
+        onMounted(function () {
+            token.value = localStorage.getItem("user");
+
+
+            if (token.value) {
+                var decoded = jwt_decode(token.value);
+                alert(JSON.stringify(decoded))
+                user.value = decoded;
+            }
+            fetchPage(1);
+
+        });
+
+
         const fetchPage = async function (page) {
 
             currPage.value = page
 
-            var response = await fetch("/api/games?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/games?perPage=" + perPage.value + "&page=" + page, {
+                headers: {
+                    "x-access-token": token.value
+                }
+            });
 
             if (response.ok) {
                 var data = await response.json();
@@ -104,11 +151,56 @@ export default {
                 alert(response.statusText);
             }
         };
-        onMounted(function () {
-            fetchPage(1);
-        });
+
+        const borrow = async function (id) {
+
+            var response = await fetch("/api/games/borrow/" + id, {
+                method: "put",
+                headers: {
+                    // 'Content-Type': 'application/x-www-form-urlencoded',
+                    'Content-Type': 'application/json',
+                    "x-access-token": token.value
+                },
+
+                // body: new URLSearchParams(new FormData(event.target))
+                // body: JSON.stringify(books.value)
+            });
+
+            if (response.ok) {
+
+                location.assign("/")
+
+            }
+        };
+
+
+        const returngame = async function (id) {
+            console.log('returngame')
+            var response = await fetch("/api/games/return/" + id, {
+                method: "put",
+                headers: {
+                    // 'Content-Type': 'application/x-www-form-urlencoded',
+                    'Content-Type': 'application/json',
+                    "x-access-token": token.value
+                },
+
+                // body: new URLSearchParams(new FormData(event.target))
+                // body: JSON.stringify(books.value)
+            });
+
+            if (response.ok) {
+
+                location.assign("/")
+
+            }
+        };
+
+
+
+
+
         return {
-            games, fetchPage, pages, currPage
+            games, fetchPage, pages, currPage, token, user, borrow, returngame
         }
     }
 

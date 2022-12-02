@@ -32,11 +32,13 @@
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text mb-2">{{ item.description }}</p>
                 <div class="row">
+                    <p class="card-text"  v-if="item.user.length > 0"><small class="text-muted"  ></small> Borrowed by  {{ item.user[0].name }}</p>
+
                     <div class="col-6">
-                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                        <button class="btn btn-primary" v-if="item.user.length == 0" @click="borrow(item._id)">Borrow</button>
                     </div>
                     <div class="col-6">
-                        <button class="btn btn-primary" v-if="item.borrow == user._id"  @click="returnbook(item._id)">Return</button>
+                        <button class="btn btn-primary" v-if="item.user.length > 0 && item.user[0]._id == user._id"  @click="returnbook(item._id)">Return</button>
                     </div>
                 </div>
             </div>
@@ -54,11 +56,12 @@
                 <p class="card-text mb-2">{{ item.description }}</p>
 
                 <div class="row">
+                    <p class="card-text"  v-if="item.user.length > 0"><small class="text-muted" ></small> Borrowed by  {{ item.user[0].name }}</p>
                     <div class="col-6">
-                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                        <button class="btn btn-primary" v-if="item.user.length == 0" @click="borrow(item._id)">Borrow</button>
                     </div>
                     <div class="col-6">
-                        <button class="btn btn-primary" v-if="item.borrow == user._id" @click="returnbook(item._id)">Return</button>
+                        <button class="btn btn-primary" v-if="(item.user.length > 0 && item.user[0]._id == user._id)" @click="returnbook(item._id)">Return</button>
                     </div>
                 </div>
 
