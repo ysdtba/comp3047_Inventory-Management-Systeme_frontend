@@ -11,7 +11,7 @@
                     </ol>
                 </div>
                 <router-link to="/addgift" class="col-1">
-                    <button class="btn btn-primary" >Add</button>
+                    <button class="btn btn-primary">Add</button>
                 </router-link>
             </div>
         </nav>
@@ -26,24 +26,44 @@
 
 
     <div class="card-group">
-        <router-link class="card" v-for="item in gifts.slice(0, 3)" :key="item._id" :to="`/gift/detail/${item._id}`">
-            <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top" alt="">
+        <div class="card" v-for="item in gifts.slice(0, 3)" :key="item._id">
+            <router-link :to="`/gift/detail/${item._id}`">
+                <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top"
+                    alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
                 <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <div class="row">
+                    <div class="col-6">
+                        <p class="card-text"><small class="text-muted"></small>{{ item.amount-item.GiftID.length }} Remaining</p>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="consume(item._id)">Consume</button>
+                    </div>
+                </div>
             </div>
-        </router-link>
+        </div>
     </div>
     <div class="card-group">
-        <router-link class="card" v-for="item in gifts.slice(3, 6)" :key="item._id" :to="`/gift/detail/${item._id}`">
-            <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top" alt="">
+        <div class="card" v-for="item in gifts.slice(3, 6)" :key="item._id">
+            <router-link :to="`/gift/detail/${item._id}`">
+                <img src="https://cdn.pixabay.com/photo/2019/12/16/15/47/vector-4699584_1280.png" class="card-img-top"
+                    alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <p class="card-text">{{ item.description }} </p>
+                <div class="row">
+                    <div class="col-6">
+                        <p class="card-text"><small class="text-muted"></small>{{ item.amount-item.GiftID.length }} Remaining</p>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="consume(item._id)">Consume</button>
+                    </div>
+                </div>
             </div>
-        </router-link>
+        </div>
     </div>
 
     <nav aria-label="">
@@ -68,6 +88,10 @@
 // @ is an alias to /src
 // import HelloWorld from '@/components/HelloWorld.vue'
 import { ref, computed, onMounted } from "vue";
+import jwt_decode from "jwt-decode";
+
+
+
 
 export default {
     name: 'GiftView',
@@ -78,6 +102,8 @@ export default {
         const lastPage = ref(0);
         const perPage = ref(2);
         const currPage = ref(0);
+        const user = ref({});
+        const token = ref("");
 
         const pages = computed(() => {
             var pages = [];
@@ -87,12 +113,33 @@ export default {
             }
 
             return pages;
-        })
+        });
+
+
+        onMounted(function () {
+            token.value = localStorage.getItem("user");
+
+
+            if (token.value) {
+                var decoded = jwt_decode(token.value);
+                alert(JSON.stringify(decoded))
+                user.value = decoded;
+            }
+            fetchPage(1);
+
+        });
+
+
+
         const fetchPage = async function (page) {
 
             currPage.value = page
 
-            var response = await fetch("/api/gifts?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/gifts?perPage=" + perPage.value + "&page=" + page, {
+                headers: {
+                    "x-access-token": token.value
+                }
+            });
 
             if (response.ok) {
                 var data = await response.json();
@@ -104,11 +151,41 @@ export default {
                 alert(response.statusText);
             }
         };
-        onMounted(function () {
-            fetchPage(1);
-        });
+
+
+        const consume = async function (id) {
+
+            var response = await fetch("/api/gifts/consume/" + id, {
+
+                method: "put",
+                headers: {
+                    // 'Content-Type': 'application/x-www-form-urlencoded',
+                    'Content-Type': 'application/json',
+                    "x-access-token": token.value
+
+                },
+
+                // body: new URLSearchParams(new FormData(event.target))
+                // body: JSON.stringify(gifts._id, user._id)
+
+            });
+
+            if (response.ok) {
+
+                location.assign("/")
+
+            }
+
+
+        }
+
+
+
+
+
+
         return {
-            gifts, fetchPage, pages, currPage
+            gifts, fetchPage, pages, currPage, consume
         }
     }
 
