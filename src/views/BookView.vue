@@ -11,7 +11,7 @@
                     </ol>
                 </div>
                 <router-link to="/addbook" class="col-1">
-                    <button class="btn btn-primary" >Add</button>
+                    <button class="btn btn-primary">Add</button>
                 </router-link>
             </div>
         </nav>
@@ -22,28 +22,49 @@
 
 
 
-
-
-
     <div class="card-group">
-        <router-link class="card" v-for="item in books.slice(0, 3)" :key="item._id" :to="`/book/detail/${item._id}`">
-            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80" class="card-img-top" alt="">
+        <div class="card" v-for="item in books.slice(0, 3)" :key="item._id">
+            <router-link :to="`/book/detail/${item._id}`">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80"
+                    class="card-img-top" alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <p class="card-text mb-2">{{ item.description }}</p>
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" v-if="item.borrow == user._id"  @click="returnbook(item._id)">Return</button>
+                    </div>
+                </div>
             </div>
-        </router-link>
+        </div>
+
     </div>
     <div class="card-group">
-        <router-link class="card" v-for="item in books.slice(3, 6)" :key="item._id" :to="`/book/detail/${item._id}`">
-            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80" class="card-img-top" alt="">
+        <div class="card" v-for="item in books.slice(3, 6)" :key="item._id">
+            <router-link :to="`/book/detail/${item._id}`">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1773&q=80"
+                    class="card-img-top" alt="">
+            </router-link>
             <div class="card-body">
                 <h5 class="card-title">{{ item.title }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                <p class="card-text mb-2">{{ item.description }}</p>
+
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-primary" @click="borrow(item._id)">Borrow</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary" v-if="item.borrow == user._id" @click="returnbook(item._id)">Return</button>
+                    </div>
+                </div>
+
             </div>
-        </router-link>
+        </div>
+
     </div>
 
     <nav aria-label="">
@@ -68,9 +89,10 @@
 // @ is an alias to /src
 // import HelloWorld from '@/components/HelloWorld.vue'
 import { ref, computed, onMounted } from "vue";
+import jwt_decode from "jwt-decode";
 
 export default {
-    name: 'BookView',
+    name: 'BorrowView',
     components: {
         // HelloWorld
     }, setup() {
@@ -78,6 +100,11 @@ export default {
         const lastPage = ref(0);
         const perPage = ref(2);
         const currPage = ref(0);
+        const token = ref("");
+        const user = ref({});
+
+
+
 
         const pages = computed(() => {
             var pages = [];
@@ -87,12 +114,32 @@ export default {
             }
 
             return pages;
-        })
+        });
+
+
+        onMounted(function () {
+            token.value = localStorage.getItem("user");
+
+
+            if (token.value) {
+                var decoded = jwt_decode(token.value);
+                alert(JSON.stringify(decoded))
+                user.value = decoded;
+            }
+            fetchPage(1);
+
+        });
+
+
         const fetchPage = async function (page) {
 
             currPage.value = page
 
-            var response = await fetch("/api/books?perPage=" + perPage.value + "&page=" + page);
+            var response = await fetch("/api/books?perPage=" + perPage.value + "&page=" + page, {
+                headers: {
+                    "x-access-token": token.value
+                }
+            });
 
             if (response.ok) {
                 var data = await response.json();
@@ -104,11 +151,56 @@ export default {
                 alert(response.statusText);
             }
         };
-        onMounted(function () {
-            fetchPage(1);
-        });
+
+        const borrow = async function (id) {
+
+            var response = await fetch("/api/books/borrow/" + id, {
+                method: "put",
+                headers: {
+                    // 'Content-Type': 'application/x-www-form-urlencoded',
+                    'Content-Type': 'application/json',
+                    "x-access-token": token.value
+                },
+
+                // body: new URLSearchParams(new FormData(event.target))
+                // body: JSON.stringify(books.value)
+            });
+
+            if (response.ok) {
+
+                location.assign("/")
+
+            }
+        };
+
+
+        const returnbook = async function (id) {
+            console.log('returnbook')
+            var response = await fetch("/api/books/return/" + id, {
+                method: "put",
+                headers: {
+                    // 'Content-Type': 'application/x-www-form-urlencoded',
+                    'Content-Type': 'application/json',
+                    "x-access-token": token.value
+                },
+
+                // body: new URLSearchParams(new FormData(event.target))
+                // body: JSON.stringify(books.value)
+            });
+
+            if (response.ok) {
+
+                location.assign("/")
+
+            }
+        };
+
+
+
+
+
         return {
-            books, fetchPage, pages, currPage
+            books, fetchPage, pages, currPage, token, user, borrow ,returnbook
         }
     }
 

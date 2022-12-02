@@ -56,7 +56,7 @@ import jwt_decode from "jwt-decode";
 
 
 export default {
-  name: 'MaterialView',
+  name: 'AppView',
   components: {
 
   }, setup() {

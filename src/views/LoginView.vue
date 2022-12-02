@@ -3,14 +3,14 @@
 
     <div class="col-md-12 ">
         <label for="inputEmial" class="fw-bold">Email address</label>
-        <input type="String" class="form-control" v-model="user.email">
+        <input type="text" class="form-control" v-model="user.email">
     </div>
     <div class="col-md-12 mb-5">
         <label class="form-label">We'll never share your email with anyone else.</label>
     </div>
     <div class="col-md-12 mb-5">
         <label for="inputEmial" class="fw-bold">Password</label>
-        <input type="String" class="form-control" v-model="user.password">
+        <input type="password" class="form-control" v-model="user.password">
     </div>
 
 
